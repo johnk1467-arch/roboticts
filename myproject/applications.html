@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications | RoboWorld Tech</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">ROBO<span>WORLD</span></div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="applications.html" class="active">Applications</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Technological <span class="gradient-text">Frontiers</span></h2>
+        
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">All Systems</button>
+            <button class="filter-btn" data-filter="medical">Medical</button>
+            <button class="filter-btn" data-filter="industry">Industry</button>
+            <button class="filter-btn" data-filter="space">Aerospace</button>
+        </div>
+
+        <div class="applications-grid">
+            <!-- Card 1 -->
+            <div class="card" data-category="medical">
+                <img src="assets/images/robot1.jpg" class="card-img" alt="Surgery">
+                <div class="card-body">
+                    <h3>da Vinci Surgical</h3>
+                    <p>Miniaturized instruments and 3D-HD vision for complex precision procedures.</p>
+                    <ul class="card-specs"><li>Accuracy: 0.1mm</li><li>Status: Active Deployment</li></ul>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card" data-category="industry">
+                <img src="assets/images/robot2.jpg" class="card-img" alt="Industry">
+                <div class="card-body">
+                    <h3>Collaborative Arms</h3>
+                    <p>Advanced 'Cobots' designed to work safely alongside human workers in factories.</p>
+                    <ul class="card-specs"><li>Payload: 15kg</li><li>Safety: ISO Certified</li></ul>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card" data-category="space">
+                <img src="assets/images/hero-robot.jpg" class="card-img" alt="Space">
+                <div class="card-body">
+                    <h3>Perseverance Rover</h3>
+                    <p>Autonomous AI navigation for exploring the harsh terrains of the Red Planet.</p>
+                    <ul class="card-specs"><li>Range: 20km</li><li>Agency: NASA</li></ul>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

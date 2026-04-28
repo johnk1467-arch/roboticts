@@ -1,0 +1,85 @@
+/* --- 1. CORE SETTINGS --- */
+:root {
+    --blue: #00d2ff;
+    --bg-dark: #05070a;
+    --card-glass: rgba(26, 31, 41, 0.9);
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+/* --- 2. FIXED NAVIGATION (Portrait/Landscape compatible) --- */
+header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    backdrop-filter: blur(15px);
+    background: rgba(5, 7, 10, 0.9);
+    border-bottom: 1px solid rgba(0, 210, 255, 0.3);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.logo { font-family: 'Orbitron'; font-weight: bold; color: var(--blue); font-size: 1.4rem; }
+.logo span { color: #fff; }
+
+.nav-links { display: flex; list-style: none; }
+.nav-links li a { 
+    color: #fff; text-decoration: none; margin-left: 2rem; 
+    font-family: 'Orbitron'; font-size: 0.85rem; transition: 0.3s;
+}
+.nav-links li a.active, .nav-links li a:hover { color: var(--blue); text-shadow: 0 0 10px var(--blue); }
+
+.hamburger { display: none; cursor: pointer; color: var(--blue); font-size: 1.6rem; }
+
+/* --- 3. HERO & VIDEO --- */
+.hero { position: relative; height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+#hero-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: 0.4; }
+.gradient-text { background: linear-gradient(90deg, #00d2ff, #0088ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold; }
+h1 { font-family: 'Orbitron'; font-size: 3rem; margin-bottom: 1rem; }
+
+/* --- 4. GRID & CARDS (Detailed) --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 4rem 5%; }
+.applications-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.card { background: var(--card-glass); border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; transition: 0.4s; }
+.card:hover { transform: translateY(-10px); border-color: var(--blue); box-shadow: 0 15px 30px rgba(0, 210, 255, 0.2); }
+.card-img { width: 100%; height: 200px; object-fit: cover; border-bottom: 2px solid var(--blue); }
+.card-body { padding: 1.5rem; }
+.hide { display: none !important; }
+
+/* --- 5. CONTACT FORM (Full Width Fix) --- */
+.contact-section { max-width: 600px; margin: 0 auto; background: var(--card-glass); padding: 2.5rem; border-radius: 15px; }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 10px; color: var(--blue); font-family: 'Orbitron'; font-size: 0.8rem; }
+.form-group input, .form-group textarea { 
+    width: 100%; padding: 15px; background: rgba(0,0,0,0.5); border: 1px solid #333; color: #fff; border-radius: 5px; 
+}
+
+/* --- 6. MOBILE RESPONSIVE (THE STACKED NAV FIX) --- */
+@media (max-width: 768px) {
+    .hamburger { display: block; }
+    .nav-links {
+        display: none; flex-direction: column; position: absolute; top: 100%; left: 0; 
+        width: 100%; background: #0b0e14; padding: 2rem 0; border-bottom: 2px solid var(--blue);
+    }
+    .nav-links.active { display: flex; }
+    .nav-links li { margin: 1.2rem 0; text-align: center; }
+    .nav-links li a { margin: 0; font-size: 1.2rem; }
+    h1 { font-size: 2rem; }
+    .hero { height: 70vh; }
+}
